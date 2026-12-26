@@ -35,7 +35,8 @@ footer{padding-top:.5rem;padding-bottom:2rem;color:var(--mute);font-size:.9rem}
 <h2>In short</h2>
 <ul>
 <li>There are no accounts. The game does not ask for your name, email, phone number, contacts, photos or precise location.</li>
-<li>We run no servers. The game does not send your progress or play statistics to us by itself.</li>
+<li>We run no servers. The game does not send your saved game or the play report to us by itself.</li>
+<li>The game uses Google Firebase Analytics and Crashlytics to send usage, gameplay and crash data, which we can see in the Firebase console, and Firebase Remote Config to fetch game settings.</li>
 <li>The game shows optional rewarded ads from Google AdMob. Google collects data to do that, including your advertising ID.</li>
 <li>The game has no in-app purchases or subscriptions.</li>
 </ul>
@@ -49,6 +50,7 @@ footer{padding-top:.5rem;padding-bottom:2rem;color:var(--mute);font-size:.9rem}
 <li>Counts of how many ads were requested, shown, finished or failed each day (about the last 30 days).</li>
 <li>Play statistics for the optional play report: a random 4-character code, the app version, whether the game was already installed before these statistics began, time spent in the game, when levels were reached, and daily counts of actions such as sessions, merges, orders served and ad offers (at most 60 days of records).</li>
 <li>Your ad consent choice, saved by Google's consent software.</li>
+<li>The last game settings fetched with Firebase Remote Config.</li>
 </ul>
 <p>If Android backup or device-to-device transfer is turned on for your phone, Android may copy this game data to your Google account or your new phone. This is controlled in your phone's settings. We cannot see those copies.</p>
 </section>
@@ -72,10 +74,33 @@ footer{padding-top:.5rem;padding-bottom:2rem;color:var(--mute);font-size:.9rem}
 </section>
 
 <section>
+<h2>Usage and crash data (Google Firebase)</h2>
+<p>The game uses Google Firebase Analytics and Firebase Crashlytics. They collect automatically:</p>
+<ul>
+<li>app usage, such as first open, sessions, screens, engagement time and ad events;</li>
+<li>app-instance and installation IDs, and your advertising ID;</li>
+<li>device model, operating system, app version and language;</li>
+<li>your approximate location, estimated from your IP address;</li>
+<li>when the game crashes, crash logs, stack traces and the state of your device.</li>
+</ul>
+<p>The game also sends these gameplay events to Analytics:</p>
+<ul>
+<li>levels started, completed (with stars) and failed, and whether you finished or skipped the tutorial;</li>
+<li>running out of Fetches or lives, and a stuck board;</li>
+<li>rewarded ads offered, tapped and completed, and where in the game;</li>
+<li>Daily Gift and Star Chest claims, and upgrades bought.</li>
+</ul>
+<p>We use this to understand how the game is used and to fix crashes. Google processes it for us. There are no accounts, and we do not attach your name or our own user ID to it.</p>
+<p>Firebase Remote Config lets us change game settings, such as timers and daily ad limits, or turn features off, without an app update. When you are online, the game asks Google for these settings at most once each time the app is started. Google receives a Firebase installation ID and device and app information such as app version, language and country. Without a connection, the game uses the settings it already has.</p>
+<p>Where the law requires consent, such as in the European Economic Area, the UK and Switzerland, this collection and the settings request are off until you give it, and you can change your choice with "Privacy options". Elsewhere it is on by default.</p>
+<p>Google keeps Analytics event data for up to 14 months and Crashlytics crash data for 90 days. You can ask us by email to delete it. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
+</section>
+
+<section>
 <h2>Your choices</h2>
 <ul>
 <li>Do not watch ads. The game can be played without them; energy and lives also come back over time.</li>
-<li>Where it applies, change your consent with "Privacy options" on the game's home screen.</li>
+<li>Where it applies, change your consent for ads and for usage and crash data with "Privacy options" on the game's home screen.</li>
 <li>Reset or delete your advertising ID, or limit ad personalisation, in your Android settings (usually under Google &gt; Ads or Privacy &gt; Ads).</li>
 <li>Delete the data on your phone by clearing the app's storage or uninstalling it. Manage backups in your Google account.</li>
 <li>Email us to access or delete anything you sent us, or to ask a question or make a complaint. Depending on where you live, you may also complain to your data protection authority. For data held by Google, use Google's privacy tools.</li>
@@ -84,7 +109,7 @@ footer{padding-top:.5rem;padding-bottom:2rem;color:var(--mute);font-size:.9rem}
 
 <section>
 <h2>Security and transfers</h2>
-<p>Game data on your phone is protected by Android's app sandbox. Google may process ad data in countries other than yours, under its own policies.</p>
+<p>Game data on your phone is protected by Android's app sandbox. Google may process ad, usage, settings and crash data in countries other than yours, under its own policies.</p>
 </section>
 
 <section>
